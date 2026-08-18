@@ -83,15 +83,17 @@
       color: @primary;
       font-weight: 500;
       min-width: 80px;
+      flex-shrink: 0;
       font-size: 0.9em;
     }
     .event-prefix {
       color: @secondary;
       font-weight: 600;
       min-width: 100px;
+      flex-shrink: 0;
       font-size: 0.85em;
     }
-    .event-title { font-weight: 500; }
+    .event-title { font-weight: 500; min-width: 0; overflow-wrap: break-word; }
   }
   .event-card:hover { border-color: @primary; }
 
@@ -138,10 +140,13 @@
       .period-name {
         color: @muted;
         min-width: 70px;
+        flex-shrink: 0;
         font-style: italic;
       }
       .period-events {
         color: #333;
+        min-width: 0;
+        overflow-wrap: break-word;
       }
     }
   }
@@ -172,8 +177,8 @@
     </if>
 
     <div for="() => store.get('calTodayEvents') || []">
-      <div class="event-card" @click="(e, ev) => openInGoogleCalendar(ev)" title="(m, ev) => ev.title + '\n' + formatTime(ev.startTime) + ' - ' + formatTime(ev.endTime) + (ev.description ? '\n' + ev.description : '') + (ev.location ? '\n' + ev.location : '')">
-        <span class="event-time" textContent="(m, ev) => formatTime(ev.startTime)"></span>
+      <div class="event-card" @click="(e, ev) => openInGoogleCalendar(ev)" title="(m, ev) => ev.title + '\n' + (ev.allDay ? 'all day' : formatTime(ev.startTime) + ' - ' + formatTime(ev.endTime)) + (ev.description ? '\n' + ev.description : '') + (ev.location ? '\n' + ev.location : '')">
+        <span class="event-time" textContent="(m, ev) => ev.allDay ? 'all day' : formatTime(ev.startTime)"></span>
         <span class="event-title" textContent="(m, ev) => ev.title"></span>
       </div>
     </div>

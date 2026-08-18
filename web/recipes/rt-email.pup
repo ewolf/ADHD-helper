@@ -85,10 +85,11 @@
 
     .email-content {
       flex: 1;
+      min-width: 0;
       cursor: pointer;
 
-      .email-sender { font-weight: 600; font-size: 0.95em; }
-      .email-subject { font-weight: 500; margin-top: 2px; }
+      .email-sender { font-weight: 600; font-size: 0.95em; overflow-wrap: break-word; }
+      .email-subject { font-weight: 500; margin-top: 2px; overflow-wrap: break-word; }
       .email-snippet { color: @muted; font-size: 0.85em; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .email-unread { display: inline-block; width: 8px; height: 8px; background: @primary; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
     }
@@ -98,6 +99,7 @@
       flex-direction: column;
       gap: 4px;
       padding-top: 2px;
+      flex-shrink: 0;
 
       button {
         padding: 4px 10px;

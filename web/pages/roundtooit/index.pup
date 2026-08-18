@@ -290,6 +290,10 @@
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 
+  // Grid items default to min-width:auto, which lets long unbroken text
+  // (event titles, message subjects) push a column past the viewport.
+  > * { min-width: 0; }
+
   @media (max-width: 700px) {
     grid-template-columns: 1fr;
   }

@@ -143,12 +143,18 @@ async function _rtLoadTodayEvents(token) {
 
     // Dedupe, filter out ended events, sort by start time
     var now = Date.now();
+    var dayStart = startOfDay.getTime();
+    var dayEnd = endOfDay.getTime();
     var seen = {};
     var unique = [];
     for (var j = 0; j < allEvents.length; j++) {
-        if (!seen[allEvents[j].id] && allEvents[j].endTime > now) {
-            seen[allEvents[j].id] = true;
-            unique.push(allEvents[j]);
+        var ev = allEvents[j];
+        if (!seen[ev.id] && ev.endTime > now) {
+            seen[ev.id] = true;
+            // An event extending past either edge of today spans multiple days;
+            // show it on today with no clock time rather than a stale one.
+            ev.allDay = ev.startTime < dayStart || ev.endTime > dayEnd;
+            unique.push(ev);
         }
     }
     unique.sort(function(a, b) { return a.startTime - b.startTime; });
@@ -182,11 +188,14 @@ async function _rtLoadUpcomingEvents(token) {
         } catch (e) {}
     }
 
-    // Dedupe and sort
+    // Dedupe, drop events that already started (timeMin filters by end time,
+    // so an ongoing multi-day event can slip in with a start date in the past),
+    // and sort
     var seen = {};
     var unique = [];
+    var tomorrowStartTime = tomorrowStart.getTime();
     for (var j = 0; j < allEvents.length; j++) {
-        if (!seen[allEvents[j].id]) {
+        if (!seen[allEvents[j].id] && allEvents[j].startTime >= tomorrowStartTime) {
             seen[allEvents[j].id] = true;
             unique.push(allEvents[j]);
         }

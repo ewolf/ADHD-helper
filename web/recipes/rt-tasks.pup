@@ -123,18 +123,21 @@
       font-weight: bold;
       color: @primary;
       min-width: 24px;
+      flex-shrink: 0;
     }
 
     .task-content {
       flex: 1;
+      min-width: 0;
 
-      .task-title { font-weight: 500; }
-      .task-desc { color: @muted; font-size: 0.85em; margin-top: 2px; }
+      .task-title { font-weight: 500; overflow-wrap: break-word; }
+      .task-desc { color: @muted; font-size: 0.85em; margin-top: 2px; overflow-wrap: break-word; }
     }
 
     .task-actions {
       display: flex;
       gap: 4px;
+      flex-shrink: 0;
 
       button {
         border: none;
